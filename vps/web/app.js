@@ -145,7 +145,7 @@ function renderReadouts() {
   } else if (status.state === "stuck") {
     statusSub = `Not seen since ${esc(formatWhen(since))}. The Pi may be stuck in standby after a power cut: press its power button.`;
   } else {
-    statusSub = "No checks recorded yet. The checker runs every 10 minutes from cron.";
+    statusSub = "No checks recorded yet. The checker runs every 5 minutes from cron.";
   }
   const stale = status.stale && lastPoll
     ? `<p class="stale">The last check was ${esc(formatAgo(lastPoll, now))}. The checker may not be running: see vps/blackout_checker.log on the VPS.</p>`

@@ -18,7 +18,7 @@ A lightweight, zero-dependency power outage detector. A Raspberry Pi at home act
 ```
 
 1. The **Raspberry Pi** runs a tiny HTTP server that returns its uptime, read from `/proc/uptime`.
-2. The **VPS** runs a cron job every 10 minutes (configurable) that polls the Pi and computes the Pi's boot time as *poll time minus uptime*, using only the VPS clock.
+2. The **VPS** runs a cron job every 5 minutes (configurable) that polls the Pi and computes the Pi's boot time as *poll time minus uptime*, using only the VPS clock.
 3. If the boot time moved by more than 30 seconds since the last poll, the Pi rebooted: a **power outage** happened between polls.
 4. If the Pi is **unreachable**, a blackout is opened and the checker retries every 60 seconds (for up to 1 hour per run) to pinpoint when it comes back. When it does, the boot time tells whether it was a **power** outage (Pi rebooted) or an **internet** outage (Pi kept running).
 5. If an outage lasts more than 8 hours, the Pi is assumed to be **stuck** in standby (see below) and the blackout is closed with an unknown duration.
@@ -77,7 +77,7 @@ The `.env` file lives at the project root. Main settings:
 | `LOCK_FILE` | PID lock file | `/tmp/blackout_checker.lock` |
 | `HEARTBEAT_URL` | [heartbeat-monitor](https://github.com/JSansoP/heartbeat-monitor) ping URL, e.g. `http://127.0.0.1:8091/ping/blackout-checker`; empty disables it | |
 
-Test the checker manually, then install the cron job (optional interval in minutes, default 10):
+Test the checker manually, then install the cron job (optional interval in minutes, default 5):
 
 ```bash
 python3 vps/blackout_checker.py

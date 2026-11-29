@@ -3,15 +3,15 @@
 #
 # Installs a cron job that runs the blackout checker.
 # Usage: bash vps/setup_cron.sh [minutes]  (run from the project root)
-# Default: 10 minutes
+# Default: 5 minutes
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CHECKER_SCRIPT="$SCRIPT_DIR/blackout_checker.py"
 # Log file lives inside the project directory — no sudo needed
 LOG_FILE="$SCRIPT_DIR/blackout_checker.log"
 
-# Get interval from parameter (default: 10)
-INTERVAL="${1:-10}"
+# Get interval from parameter (default: 5)
+INTERVAL="${1:-5}"
 
 # Validate interval
 if ! [[ "$INTERVAL" =~ ^[0-9]+$ ]] || [ "$INTERVAL" -le 0 ] || [ "$INTERVAL" -ge 60 ]; then

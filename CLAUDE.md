@@ -5,7 +5,7 @@ Power outage detector: a Raspberry Pi 5 at home exposes its uptime, a VPS polls 
 ## Architecture
 
 - `pi/uptime_server.py`: stdlib `http.server` with `GET /uptime` and `GET /health`. Stateless sensor; runs as the `blackout-uptime` systemd service.
-- `vps/blackout_checker.py`: cron entry point (every 10 min). `main()` polls once and routes to one of:
+- `vps/blackout_checker.py`: cron entry point (every 5 min). `main()` polls once and routes to one of:
   - `handle_reachable(uptime_seconds)`: logs the poll, resolves an open blackout, or detects a reboot between polls.
   - `handle_unreachable()`: opens a blackout (or continues the open one) and runs a retry loop every `RETRY_INTERVAL` s for at most `MAX_RETRY_DURATION` s.
   - `handle_invalid_response(error)`: the Pi answered but the data is unusable.
@@ -43,7 +43,7 @@ Power outage detector: a Raspberry Pi 5 at home exposes its uptime, a VPS polls 
 
 ## Deployment
 
-- VPS: `root@personal-vps`, repo at `/root/projects/blackout-logger`, `.env` at the repo root (includes `HEARTBEAT_URL=http://127.0.0.1:8091/ping/blackout-checker`), DB `vps/blackout.db`, log `vps/blackout_checker.log`. Cron: `*/10 * * * * cd .../vps && /usr/bin/python3 .../vps/blackout_checker.py >> .../vps/blackout_checker.log 2>&1`. Deploy with `git pull`; the next cron run picks it up. Back up `blackout.db` before data changes.
+- VPS: `root@personal-vps`, repo at `/root/projects/blackout-logger`, `.env` at the repo root (includes `HEARTBEAT_URL=http://127.0.0.1:8091/ping/blackout-checker`), DB `vps/blackout.db`, log `vps/blackout_checker.log`. Cron: `*/5 * * * * cd .../vps && /usr/bin/python3 .../vps/blackout_checker.py >> .../vps/blackout_checker.log 2>&1`. Deploy with `git pull`; the next cron run picks it up. Back up `blackout.db` before data changes.
 - Dashboard: installed with `bash vps/install_web.sh` (service `blackout-web`, port 8090, Caddy route `/blackouts` in home-dashboard `deploy/Caddyfile`). URL: `http://personal-vps/blackouts/`. Restart the service after changes to Python files; `vps/web/` changes only need a reload.
 - Pi: `sanso@pi-nas`, repo at `/home/sanso/projects/blackout-logger`, service `blackout-uptime`. Restart only when `pi/` changes: a poll during the restart opens a short false `internet` blackout.
 
