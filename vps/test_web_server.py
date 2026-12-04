@@ -143,7 +143,7 @@ class HttpTests(DatabaseTestCase):
         for path, content_type in [
             ("/static/app.css", "text/css"),
             ("/static/app.js", "text/javascript"),
-            ("/static/vendor/archivo-latin-wdth.woff2", "font/woff2"),
+            ("/static/vendor/ibm-plex-sans-latin-wght.woff2", "font/woff2"),
         ]:
             status, headers, _ = self._get(path)
             self.assertEqual(status, 200, path)

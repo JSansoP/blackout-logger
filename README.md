@@ -189,7 +189,7 @@ blackout-logger/
 │   ├── setup_cron.sh              # Cron installation helper
 │   ├── web_server.py              # Read-only dashboard server and JSON API
 │   ├── install_web.sh             # Installs the dashboard service
-│   ├── web/                       # Dashboard frontend (HTML, CSS, JS, Archivo font)
+│   ├── web/                       # Dashboard frontend (HTML, CSS, JS, IBM Plex Sans font)
 │   ├── test_blackout_logic.py
 │   ├── test_heartbeat.py
 │   ├── test_recompute_blackouts.py
